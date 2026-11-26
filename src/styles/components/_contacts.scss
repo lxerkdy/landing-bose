@@ -9,6 +9,10 @@
       padding-top: rem(120);
     }
 
+    @include mq(lg) {
+      padding-top: rem(118);
+    }
+
     &__layout {
       row-gap: rem(40);
       margin-top: rem(48);

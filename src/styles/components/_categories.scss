@@ -15,6 +15,12 @@
       > .section-title {
         width: rem(392);
       }
+
+      @include mq(lg) {
+        > .section-title {
+          width: rem(498);
+        }
+      }
     }
 
     &__list {

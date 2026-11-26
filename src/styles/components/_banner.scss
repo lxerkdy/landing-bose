@@ -16,6 +16,10 @@
       margin-inline: 0;
     }
 
+    @include mq(lg) {
+      margin-top: rem(118);
+    }
+
     &__media {
       display: block;
       height: 100%;
