@@ -13,13 +13,13 @@
       display: block;
       width: 100%;
       min-height: rem(48);
-      padding: rem(14) rem(16);
+      padding: rem(13) rem(16);
       border: 1px solid transparent;
       border-radius: rem(24);
       background: var(--color-surface);
       color: var(--color-text);
       font-size: rem(14);
-      line-height: 1.4;
+      line-height: rem(20);
 
       @include transition((border-color, box-shadow));
 
@@ -48,7 +48,7 @@
       }
 
       &--textarea {
-        min-height: rem(150);
+        min-height: rem(148);
         border-radius: rem(16);
         resize: vertical;
       }

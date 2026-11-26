@@ -1,6 +1,6 @@
 //- Категорія: два зображення (wide + narrow, порядок задає дані) і підпис.
 mixin category(item)
-  a.category(href='#', aria-labelledby=`category-${item.slug}`)&attributes(attributes)
+  a.category(class=`category--${item.slug}`, href='#', aria-labelledby=`category-${item.slug}`)&attributes(attributes)
     each image in item.images
       .category__media(class=`category__media--${image.kind}`)
         +picture(image.name, '', {

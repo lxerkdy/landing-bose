@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "lint": "npm run lint:styles && npm run lint:format",
     "lint:styles": "stylelint \"src/**/*.scss\"",
-    "lint:format": "prettier --check .",
+    "lint:format": "prettier --check \"*.{js,mjs,json,md}\" \"src/**/*.{pug,scss}\" \"scripts/**/*.mjs\"",
     "prepare": "husky"
   },
   "devDependencies": {

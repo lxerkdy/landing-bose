@@ -4,7 +4,7 @@
 
 - **Варіант 3**, методологія **BEM + `@layer`**
 - Макет: <https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6703-88> (сторінка `v2 Bose`)
-- Демо: _TODO: посилання на GitHub Pages_
+- Демо: [GitHub Pages](https://lxerkdy.github.io/landing-bose/)
 
 ## Команди
 
@@ -80,4 +80,14 @@ src/styles/
 
 ## Скриншоти
 
-_TODO: PerfectPixel (320 / 744 / 1260), W3C Validator, PageSpeed Insights (mobile і desktop)._
+### Перевірки якості
+
+Ці знімки стосуються вже опублікованої версії. Після публікації поточних виправлень перевірки потрібно повторити.
+
+- [W3C Validator](docs/screenshots/w3c-validator.png)
+- [PageSpeed Insights — Mobile](docs/screenshots/pagespeed-mobile.png)
+- [PageSpeed Insights — Desktop](docs/screenshots/pagespeed-computer.png)
+
+### Pixel perfect
+
+Потрібно додати накладання Figma зі сторінкою для ширин 320, 744 і 1260px у `docs/screenshots/`.

@@ -3,14 +3,24 @@ mixin product-card(product)
   article.product-card&attributes(attributes)
     a.product-card__media(href='#', aria-label=product.name)
       +picture(product.image, '', {
-        widths: [320],
+        widths: [324],
         sizes: '(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px',
-        width: 320,
-        height: 272,
+        width: 324,
+        height: 324,
         className: 'product-card__img',
         pictureClass: 'product-card__picture',
+        artDirection: [
+          { name: `${product.image}-324`, widths: [324], media: '(min-width: 1260px)' },
+          { name: `${product.image}-392`, widths: [392], media: '(min-width: 744px)' },
+          { name: `${product.image}-280`, widths: [280] },
+        ],
       })
     .product-card__body
-      h3.product-card__name= product.name
+      h3.product-card__name
+        if product.mobileLines
+          each line, index in product.mobileLines
+            span.product-card__name-line= index ? ` ${line}` : line
+        else
+          = product.name
       p.product-card__type= product.type
       p.product-card__price= product.price

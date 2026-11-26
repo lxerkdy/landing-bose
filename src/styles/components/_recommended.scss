@@ -4,16 +4,17 @@
 @layer components {
   .recommended {
     &__list {
-      row-gap: rem(50);
-      margin-top: rem(54);
+      row-gap: rem(40);
+      margin-top: rem(48);
 
       @include mq(md) {
-        row-gap: rem(56);
-        margin-top: rem(72);
+        row-gap: rem(40);
+        margin-top: rem(64);
       }
 
       @include mq(lg) {
         row-gap: 0;
+        margin-top: rem(64);
       }
     }
 

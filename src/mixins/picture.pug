@@ -12,22 +12,38 @@ mixin picture(name, alt, opts = {})
       lazy = true,
       priority = false,
       className = 'picture__img',
-      pictureClass = false
+      pictureClass = false,
+      artDirection = []
     } = opts
     const dir = '/src/assets/images'
-    const srcset = (ext) => widths.map((w) => `${dir}/${name}-${w}.${ext} ${w}w`).join(', ')
-    const largest = widths[widths.length - 1]
+    const assetName = (base, width) => (base.endsWith(`-${width}`) ? base : `${base}-${width}`)
+    const srcset = (ext, base = name, sourceWidths = widths) =>
+      sourceWidths.map((w) => `${dir}/${assetName(base, w)}.${ext} ${w}w`).join(', ')
+    const fallback = artDirection.length ? artDirection[0] : { name, widths }
+    const largest = fallback.widths[fallback.widths.length - 1]
+    const artSources = artDirection.flatMap((variant) =>
+      ['avif', 'webp', 'jpg'].map((ext) => ({
+        type: ext === 'jpg' ? 'image/jpeg' : `image/${ext}`,
+        media: variant.media,
+        srcset: srcset(ext, variant.name, variant.widths),
+        sizes: variant.sizes || sizes
+      }))
+    )
 
   //- width і height обов'язкові: без них браузер не резервує місце і макет «стрибає»
   unless width && height
     - throw new Error(`+picture('${name}'): потрібні width і height`)
 
   picture(class=pictureClass)
-    source(type='image/avif', srcset=srcset('avif'), sizes=sizes)
-    source(type='image/webp', srcset=srcset('webp'), sizes=sizes)
+    if artDirection.length
+      each source in artSources
+        source(type=source.type, media=source.media, srcset=source.srcset, sizes=source.sizes)
+    else
+      source(type='image/avif', srcset=srcset('avif'), sizes=sizes)
+      source(type='image/webp', srcset=srcset('webp'), sizes=sizes)
     img(
       class=className,
-      src=`${dir}/${name}-${largest}.jpg`,
+      src=`${dir}/${assetName(fallback.name, largest)}.jpg`,
       alt=alt,
       width=width,
       height=height,

@@ -3,12 +3,18 @@
 // Контакти: форма (5 з 12 / 3 з 6) + дані (5 з 12 / 3 з 6); на mobile - стопкою
 @layer components {
   .contacts {
+    padding-top: rem(98);
+
+    @include mq(md) {
+      padding-top: rem(120);
+    }
+
     &__layout {
       row-gap: rem(40);
-      margin-top: rem(40);
+      margin-top: rem(48);
 
       @include mq(md) {
-        margin-top: rem(56);
+        margin-top: rem(48);
       }
     }
 
@@ -28,7 +34,9 @@
     }
 
     &__send {
-      margin-top: rem(8);
+      margin-top: rem(16);
+      background: var(--color-bg);
+      color: var(--color-text);
     }
 
     &__info {
@@ -48,14 +56,15 @@
 
     &__label {
       color: var(--color-muted);
-      font-size: rem(12);
+      font-size: rem(14);
+      line-height: 1.4;
     }
 
     &__value {
       margin-top: rem(8);
-      font-size: rem(14);
+      font-size: rem(16);
       font-style: normal;
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
     &__link:is(:hover, :focus-visible) {

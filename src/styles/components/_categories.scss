@@ -2,23 +2,48 @@
 
 @layer components {
   .categories {
+    padding-top: rem(96);
+
+    > .section-title {
+      width: rem(280);
+      margin-inline: auto;
+    }
+
+    @include mq(md) {
+      padding-top: rem(120);
+
+      > .section-title {
+        width: rem(392);
+      }
+    }
+
     &__list {
       row-gap: rem(40);
-      margin-top: rem(40);
+      margin-top: rem(44);
 
       @include mq(md) {
-        row-gap: rem(66);
-        margin-top: rem(56);
+        row-gap: rem(64);
+        margin-top: rem(64);
       }
     }
 
     &__more {
       display: flex;
+      width: rem(280);
       justify-content: center;
-      margin-top: rem(40);
+      margin: rem(40) auto 0;
+
+      .button {
+        width: 100%;
+      }
 
       @include mq(md) {
-        margin-top: rem(66);
+        width: rem(392);
+        margin-top: rem(64);
+      }
+
+      @include mq(lg) {
+        width: rem(324);
       }
     }
   }

@@ -3,15 +3,15 @@
 @layer components {
   .logo {
     display: block;
-    width: rem(122);
+    width: rem(125);
 
     @include mq(md) {
-      width: rem(183);
+      width: rem(188);
     }
 
     &__img {
       width: 100%;
-      aspect-ratio: 1913 / 232;
+      aspect-ratio: 47 / 6;
       height: auto;
       fill: currentcolor;
     }

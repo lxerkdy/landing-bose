@@ -17,7 +17,7 @@ block data
     const products = [
       { name: 'Bose portable Smart speaker', type: 'Smart home', price: '$ 399.00', image: 'product-portable' },
       { name: 'SoundLink Flex Bluetooth speaker', type: 'Portable bluetooth', price: '$ 149.00', image: 'product-flex' },
-      { name: 'SoundLink Color Bluetooth speaker II', type: 'Portable bluetooth', price: '$ 129.00', image: 'product-color' },
+      { name: 'SoundLink Color Bluetooth speaker II', mobileLines: ['SoundLink Color Bluetooth', 'speaker II'], type: 'Portable bluetooth', price: '$ 129.00', image: 'product-color' },
     ]
 
     //- widths мають збігатися з scripts/images.mjs; w / h - розміри вихідника (для атрибутів width / height)
@@ -105,6 +105,11 @@ block content
         priority: true,
         className: 'hero__img',
         pictureClass: 'hero__media',
+        artDirection: [
+          { name: 'hero', widths: [1280, 2520], media: '(min-width: 1260px)' },
+          { name: 'hero-tablet', widths: [744, 1488], media: '(min-width: 744px)' },
+          { name: 'hero-mobile', widths: [320, 640] },
+        ],
       })
       .hero__content.container
         +icon('wave').hero__wave

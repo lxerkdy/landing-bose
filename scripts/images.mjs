@@ -8,14 +8,25 @@ import sharp from 'sharp'
 const SRC_DIR = 'src/assets/images-src'
 const OUT_DIR = 'src/assets/images'
 
-// Ширини за ім'ям файлу (мають збігатися з widths у src/pages/index.pug).
+// Ширини за базовою назвою (мають відповідати picture у Pug-міксинах).
 // Не більше за ширину вихідника, інакше srcset обіцяє більше, ніж є у файлі.
 const WIDTHS = {
   hero: [640, 1280, 2520],
+  'hero-tablet': [744, 1488],
+  'hero-mobile': [320, 640],
   banner: [640, 1280, 1920],
   'product-portable': [320],
   'product-flex': [320],
   'product-color': [320],
+  'product-portable-280': [280],
+  'product-portable-324': [324],
+  'product-portable-392': [392],
+  'product-flex-280': [280],
+  'product-flex-324': [324],
+  'product-flex-392': [392],
+  'product-color-280': [280],
+  'product-color-324': [324],
+  'product-color-392': [392],
   'category-earbuds-wide': [336, 672, 1344],
   'category-speakers-wide': [336, 672, 1344],
   'category-sunglasses-wide': [336, 672, 1280],
@@ -25,18 +36,20 @@ const WIDTHS = {
 }
 
 const FORMATS = {
-  avif: (img) => img.avif({ quality: 50 }),
-  webp: (img) => img.webp({ quality: 75 }),
-  jpg: (img) => img.flatten({ background: '#ffffff' }).jpeg({ quality: 80, mozjpeg: true }),
+  avif: (img) => img.avif({ quality: 65 }),
+  webp: (img) => img.webp({ quality: 85 }),
+  jpg: (img) => img.flatten({ background: '#ffffff' }).jpeg({ quality: 88, mozjpeg: true }),
 }
 
 await rm(OUT_DIR, { recursive: true, force: true })
 await mkdir(OUT_DIR, { recursive: true })
 
-const files = (await readdir(SRC_DIR)).filter((file) => file.endsWith('.webp'))
+const files = (await readdir(SRC_DIR)).filter((file) => /\.(?:png|webp)$/.test(file))
+const names = new Set(files.map((file) => path.parse(file).name))
 
-for (const file of files) {
-  const name = path.parse(file).name
+for (const name of names) {
+  // Use lossless Figma exports when available; otherwise keep the existing WebP source.
+  const file = files.includes(`${name}.png`) ? `${name}.png` : `${name}.webp`
   const widths = WIDTHS[name]
 
   if (!widths) {
@@ -46,9 +59,11 @@ for (const file of files) {
 
   for (const width of widths) {
     const resized = sharp(path.join(SRC_DIR, file)).resize({ width, withoutEnlargement: true })
+    // Якщо назва вихідника вже містить цільову ширину, не дублюємо її у файлі.
+    const outputName = name.endsWith(`-${width}`) ? name : `${name}-${width}`
 
     for (const [ext, convert] of Object.entries(FORMATS)) {
-      await convert(resized.clone()).toFile(path.join(OUT_DIR, `${name}-${width}.${ext}`))
+      await convert(resized.clone()).toFile(path.join(OUT_DIR, `${outputName}.${ext}`))
     }
   }
 

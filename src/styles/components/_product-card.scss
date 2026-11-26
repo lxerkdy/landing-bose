@@ -5,7 +5,9 @@
     display: block;
 
     &__media {
+      position: relative;
       display: block;
+      overflow: hidden;
 
       @include sized(height, product-image);
     }
@@ -18,30 +20,38 @@
     &__img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     &__body {
-      margin-top: rem(46);
+      margin-top: rem(32);
     }
 
     &__name {
-      font-size: rem(14);
-      font-weight: 600;
-      line-height: 1.3;
+      font-size: rem(16);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    &__name-line {
+      display: block;
+
+      @include mq(md) {
+        display: inline;
+      }
     }
 
     &__type {
-      margin-top: rem(14);
-      font-size: rem(14);
-      line-height: 1.3;
+      margin-top: rem(8);
+      font-size: rem(16);
+      line-height: 1.4;
     }
 
     &__price {
-      margin-top: rem(16);
-      font-size: rem(14);
-      font-weight: 600;
-      line-height: 1.3;
+      margin-top: rem(12);
+      font-size: rem(16);
+      font-weight: 700;
+      line-height: 1.4;
     }
   }
 }

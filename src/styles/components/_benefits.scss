@@ -3,23 +3,33 @@
 // «Why buy direct»: заголовок + список переваг і абзац. Mobile - стопкою, tablet 3 + 3, desktop 5 + 5
 @layer components {
   .benefits {
-    row-gap: rem(24);
+    padding-top: rem(96);
+    row-gap: rem(32);
+
+    @include mq(md) {
+      padding-top: rem(120);
+      row-gap: rem(24);
+    }
 
     &__title {
       grid-column: 1 / -1;
       font-size: rem(32);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1.5px;
 
       @include mq(md) {
         grid-column: 1 / span 3;
         font-size: rem(40);
+        letter-spacing: -1.5px;
+        line-height: 1;
       }
 
       @include mq(lg) {
         grid-column: 1 / span 5;
         font-size: rem(48);
-        line-height: 1.05;
+        line-height: 1;
+        letter-spacing: -1.5px;
       }
     }
 
@@ -39,16 +49,21 @@
       }
     }
 
+    &__list {
+      display: grid;
+      row-gap: rem(16);
+    }
+
     &__item {
-      font-size: rem(15);
-      font-weight: 600;
-      line-height: 1.7;
+      font-size: rem(16);
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     &__text {
-      margin-top: rem(24);
-      font-size: rem(15);
-      line-height: 1.75;
+      margin-top: rem(40);
+      font-size: rem(16);
+      line-height: rem(27);
     }
   }
 }

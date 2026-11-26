@@ -3,13 +3,17 @@
 // Нижній банер на всю ширину viewport (поза сіткою)
 @layer components {
   .banner {
-    margin-top: rem(80);
+    width: calc(100% + 2px);
+    margin-top: rem(96);
+    margin-inline: -1px;
     overflow: hidden;
 
     @include sized(height, banner);
 
     @include mq(md) {
-      margin-top: rem(100);
+      width: 100%;
+      margin-top: rem(120);
+      margin-inline: 0;
     }
 
     &__media {
@@ -21,10 +25,20 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 62% center;
+      object-position: 48.2% 26.3%;
+      transform: scale(1.626);
+      transform-origin: 48.2% 26.3%;
+
+      @include mq(md) {
+        object-position: 56.9% 26.3%;
+        transform: scale(1.556);
+        transform-origin: 56.9% 26.3%;
+      }
 
       @include mq(lg) {
-        object-position: center;
+        object-position: 96.1% 26.3%;
+        transform: scale(1.057);
+        transform-origin: 96.1% 26.3%;
       }
     }
   }

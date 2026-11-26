@@ -6,13 +6,16 @@
     display: grid;
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
-    row-gap: rem(20);
+    row-gap: rem(16);
 
     @include mq(md) {
-      row-gap: rem(24);
+      row-gap: rem(16);
     }
 
     &__media {
+      --category-image-scale: 1;
+      --category-image-position: 50% 50%;
+
       overflow: hidden;
       grid-column: span 1;
 
@@ -48,15 +51,116 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: var(--category-image-position);
+      transform: scale(var(--category-image-scale));
+      transform-origin: var(--category-image-position);
     }
 
     &__title {
       grid-column: 1 / -1;
       font-size: rem(16);
-      font-weight: 600;
+      font-weight: 700;
+      line-height: 1.4;
 
       @include mq(md) {
-        font-size: rem(18);
+        font-size: rem(24);
+      }
+    }
+  }
+
+  // Точне кадрування фото за трансформаціями у фреймах 320 / 744 / 1260.
+  .category--headphones {
+    .category__media--wide {
+      --category-image-scale: 1.01;
+      --category-image-position: 60.3% 0%;
+
+      @include mq(md) {
+        --category-image-scale: 1.029;
+        --category-image-position: 74.9% 0%;
+      }
+
+      @include mq(lg) {
+        --category-image-scale: 1.002;
+        --category-image-position: 74.9% 0%;
+      }
+    }
+
+    .category__media--narrow {
+      --category-image-scale: 1.038;
+      --category-image-position: 0% 20%;
+
+      @include mq(md) {
+        --category-image-scale: 1.027;
+        --category-image-position: 44% 80%;
+      }
+
+      @include mq(lg) {
+        --category-image-scale: 1.006;
+        --category-image-position: 50% 50%;
+      }
+    }
+  }
+
+  .category--speakers {
+    .category__media--wide {
+      --category-image-scale: 1.012;
+      --category-image-position: 90.3% 87.8%;
+
+      @include mq(md) {
+        --category-image-scale: 1.058;
+        --category-image-position: 47.9% 11%;
+      }
+
+      @include mq(lg) {
+        --category-image-scale: 1.063;
+        --category-image-position: 48% 2.6%;
+      }
+    }
+
+    .category__media--narrow {
+      --category-image-scale: 1;
+      --category-image-position: 49% 0%;
+
+      @include mq(md) {
+        --category-image-scale: 1.016;
+        --category-image-position: 48% 100%;
+      }
+
+      @include mq(lg) {
+        --category-image-scale: 1.003;
+        --category-image-position: 50% 100%;
+      }
+    }
+  }
+
+  .category--sunglasses {
+    .category__media--wide {
+      --category-image-scale: 1.059;
+      --category-image-position: 89% 50%;
+
+      @include mq(md) {
+        --category-image-scale: 1.074;
+        --category-image-position: 81% 60.7%;
+      }
+
+      @include mq(lg) {
+        --category-image-scale: 1.046;
+        --category-image-position: 81% 36.5%;
+      }
+    }
+
+    .category__media--narrow {
+      --category-image-scale: 1.023;
+      --category-image-position: 46.6% 0%;
+
+      @include mq(md) {
+        --category-image-scale: 1.016;
+        --category-image-position: 48% 100%;
+      }
+
+      @include mq(lg) {
+        --category-image-scale: 1.003;
+        --category-image-position: 50% 100%;
       }
     }
   }

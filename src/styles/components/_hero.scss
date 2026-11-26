@@ -1,6 +1,6 @@
 @use '../abstracts' as *;
 
-// Кадрування за Image logic: desktop - FILL WIDTH по центру; mobile / tablet - FILL HEIGHT зі зсувом кадру
+// Кожен breakpoint використовує окремий crop із відповідного SVG-фрейму.
 @layer components {
   .hero {
     position: relative;
@@ -19,62 +19,58 @@
 
     &__img {
       object-fit: cover;
-      object-position: 55% center;
-
-      @include mq(md) {
-        object-position: 38% center;
-      }
-
-      @include mq(lg) {
-        object-position: center;
-      }
+      object-position: center;
     }
 
     &__content {
       position: absolute;
-      inset: auto 0 rem(46);
+      inset: auto 0 rem(40);
 
       @include mq(md) {
-        bottom: rem(60);
+        bottom: rem(64);
       }
 
       @include mq(lg) {
-        bottom: rem(70);
+        bottom: rem(64);
       }
     }
 
     &__wave {
-      width: rem(48);
-      height: rem(57);
-      margin-bottom: rem(20);
+      width: rem(50.3);
+      height: rem(58);
+      margin-bottom: rem(16);
       fill: currentcolor;
 
       @include mq(md) {
-        width: rem(56);
-        height: rem(64);
-        margin-bottom: rem(28);
+        width: rem(66);
+        height: rem(76);
+        margin-bottom: rem(40);
       }
 
       @include mq(lg) {
         width: rem(63);
         height: rem(76);
-        margin-bottom: rem(38);
+        margin-bottom: rem(32);
       }
     }
 
     &__title {
-      font-size: rem(29);
+      font-size: rem(32);
       font-style: italic;
       font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
+      letter-spacing: -1.5px;
+      line-height: 1;
 
       @include mq(md) {
-        font-size: rem(36);
+        font-size: rem(40);
+        letter-spacing: -1.5px;
+        line-height: 1;
       }
 
       @include mq(lg) {
-        font-size: rem(44);
+        font-size: rem(48);
+        letter-spacing: -1.5px;
+        line-height: 1;
       }
     }
 
